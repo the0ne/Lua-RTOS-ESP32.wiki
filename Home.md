@@ -59,6 +59,7 @@ High-level hardware access modules:
 * [ENCODER](./ENCODER-module)
 * [GDISPLAY](./GDISPLAY-module)
 * [NEOPIXEL](./NEOPIXEL-module)
+* [RC-SWITCH](./RC-Switch-module)
 * [SENSOR](./Sensor-module)
 * [SERVO](./SERVO-module)
 * [STEPPER](./STEPPER-module)
