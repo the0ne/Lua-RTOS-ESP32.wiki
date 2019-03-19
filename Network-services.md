@@ -2,6 +2,7 @@ Lua RTOS has support for the following network services:
 
 * [SNTP](#sntp)
 * [HTTP](#http)
+* [Telnet](#telnet)
 * [Captive DNS](#captive-dns)
 * [MDNS](#mdns)
 
@@ -30,10 +31,10 @@ The net.service.sntp.start accepts an optional argument to set the NTP server na
 
 ## HTTP
 
-This service can be started to serve files via the http:// protocol.
+This service can be started to serve files via the http:// and https:// protocol.
 For security reasons the document root is configured at compile time.
-If a http request doesn't point to a file but a directory then that directory is searched for a file named index.lua or index.html If one of those is found the file is served, if none is found a directory listing is generated.
-If a file is requested that ends on .lua then that file is being executed before it is served to the client.
+If a http request doesn't point to a file but a directory then that directory is searched for a file named index.lua or index.html. If one of those is found the file is served, if none is found a directory listing is generated. So if you don't want a folder listing e.g. in /images make sure you got an empty index.html there.
+If a file is requested that ends on .lua then that file is being executed as a dynamic lua page before it is served to the client.
 
 **To start this service:**
 
@@ -61,6 +62,65 @@ net.service.http.start(0, 443, "/path/to/certificate.pem", "/path/to/privatekey.
 net.service.http.stop()
 ```
 
+**To check the status of this service:**
+
+```lua
+net.service.http.running()
+```
+
+**Variables available to dynamic lua pages:**
+
+http_method: GET / POST / HEAD
+http_uri: the requested URI
+http_request: post or get data sent with the request
+http_cookies: cookies sent with the request
+http_language: the client's accept-language
+http_agent: the client's user agent
+http_port: the server's port used
+http_secure: whether the connection was done securely with ssl "1" or insecure with http only "0"
+http_remote_addr: the client's ip address
+http_remote_port: the client's port used
+http_script_name: the /path/to/filename.lua of the lua script being executed
+
+
+## Telnet
+
+This service can be started to serve content via a simple telnet-like protocol.
+The client connects to the server and sends one or more commands. The server can send one or more responses per command.
+For each single command the client sends, a user-supplied lua callback-function will be executed - see below.
+
+**To start this service:**
+
+```lua
+-- this function is called for each command received from the client
+function telnet_receive(client, command)
+	-- the parameter 'client' contains the client's IP address
+	local print = net.service.telnet.print
+	print("you entered: "..command.."\n") --note: this is sent directly to the client
+end
+
+if net.service.telnet then
+	net.service.telnet.start(23, telnet_receive)
+end
+```
+
+**To stop this service:**
+
+```lua
+net.service.telnet.stop()
+```
+
+**To check the status of this service:**
+
+```lua
+net.service.telnet.running()
+```
+
+**Extended use possibilities:**
+
+By using this service, it's easy to resemble various "telnet-like" clear-text protocols like, e.g. AVR-NET-IO
+For more information about AVR-NET-IO see http://www.gtkdb.de/index_18_1032.html for a description of the protocol and the original hardware that it was designed for.
+
 ## Captive DNS
 
 This service can be started to serve fake DNS answers to queries from other devices. That is useful if the Lua RTOS device creates a wifi AP and clients need to connect to the device e.g. to configure the actual wifi settings via a web browser. The Captive DNS service helps by automatically redirecting all name resolution to the Lua RTOS device's local ip in the same way as standard Captive Wifi logon portals do. Instead of providing a website with an "accept" button as usual captive portals (do for legal reasons) the Lua RTOS device can use the HTTP service with lua scripts to e.g. present a Lua RTOS device configuration form. For most operating systems the form will open automatically on the client device once it has connected to the AP.
@@ -85,6 +145,12 @@ net.service.captivedns.start()
 net.service.captivedns.stop()
 ```
 
+**To check the status of this service:**
+
+```lua
+net.service.captivedns.running()
+```
+
 ## MDNS
 
 This service adds support for Multicast DNS. MDNS service is configured on a per-interface basis.
@@ -101,6 +167,12 @@ net.service.mdns.start("ESP32")
 
 ```lua
 net.service.mdns.stop()
+```
+
+**To check the status of this service:**
+
+```lua
+net.service.mdns.running()
 ```
 
 **To find a device by hostname:**
