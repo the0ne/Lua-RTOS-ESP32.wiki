@@ -29,7 +29,7 @@ The net.service.sntp.start accepts an optional argument to set the NTP server na
    net.service.sntp.stop()
    ```
 
-## HTTP
+## HTTP/HTTPS
 
 This service can be started to serve files via the http:// and https:// protocol.
 For security reasons the document root is configured at compile time.
@@ -70,17 +70,19 @@ net.service.http.running()
 
 **Variables available to dynamic lua pages:**
 
-http_method: GET / POST / HEAD
-http_uri: the requested URI
-http_request: post or get data sent with the request
-http_cookies: cookies sent with the request
-http_language: the client's accept-language
-http_agent: the client's user agent
-http_port: the server's port used
-http_secure: whether the connection was done securely with ssl "1" or insecure with http only "0"
-http_remote_addr: the client's ip address
-http_remote_port: the client's port used
-http_script_name: the /path/to/filename.lua of the lua script being executed
+```lua
+http_method -- this is one of GET / POST / HEAD
+http_uri -- contains the requested URI
+http_request -- contains the post or get data sent with the request
+http_cookies -- contains the cookies sent with the request
+http_language -- contains the client's accept-language
+http_agent -- containsthe client's user agent
+http_port -- contains the server's port used
+http_secure -- this is whether the connection was done securely with ssl "1" or insecure with http only "0"
+http_remote_addr -- contains the client's ip address
+http_remote_port -- contains the client's port used
+http_script_name -- contains the /path/to/filename.lua of the lua script being executed
+```
 
 
 ## Telnet
