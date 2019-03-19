@@ -25,9 +25,9 @@ The net.service.sntp.start accepts an optional argument to set the NTP server na
 
 **For stop this service:**
 
-   ```lua
-   net.service.sntp.stop()
-   ```
+```lua
+net.service.sntp.stop()
+```
 
 ## HTTP/HTTPS
 
