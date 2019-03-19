@@ -1,7 +1,7 @@
 Lua RTOS has support for the following network services:
 
 * [SNTP](#sntp)
-* [HTTP](#httphttps)
+* [HTTP/HTTPS](#httphttps)
 * [Telnet](#telnet)
 * [Captive DNS](#captive-dns)
 * [MDNS](#mdns)
